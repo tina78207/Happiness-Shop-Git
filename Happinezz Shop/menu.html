@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Happinezz Cake Shop</title>
+    <link rel="stylesheet" href="styles/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ============================================================
+           MENU PAGE SPECIFIC STYLES
+           ============================================================ */
+
+        .nav-close {
+            display: none;
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: transparent;
+            border: none;
+            font-size: 24px;
+            color: #2C2C2C;
+            cursor: pointer;
+            padding: 5px;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @media (max-width: 820px) {
+            .nav-close {
+                display: block;
+            }
+        }
+
+        /* ============================================================
+           MENU SECTIONS
+           ============================================================ */
+
+        .menu-section {
+            margin-bottom: 60px;
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #FFB347;
+        }
+
+        .section-header h2 {
+            font-size: 32px;
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-header h2 i {
+            margin-right: 12px;
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: #5A5A5A;
+            margin: 0;
+        }
+
+        /* ============================================================
+           CAKE GRID & CARDS
+           ============================================================ */
+
+        .cake-grid {
+            display: grid;
+            grid-template-columns: repeat(1, 1fr);
+            gap: 25px;
+            list-style: none;
+        }
+
+        .cake-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 6px 15px rgba(212, 72, 95, 0.08);
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        .cake-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(212, 72, 95, 0.15);
+        }
+
+        .cake-card:active {
+            transform: scale(0.98);
+        }
+
+        .cake-image {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+        }
+
+        .cake-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .cake-card:hover .cake-image img {
+            transform: scale(1.08);
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 72, 95, 0.95) 0%, rgba(230, 63, 86, 0.95) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .cake-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .view-btn {
+            background: white;
+            color: #D4485F;
+            padding: 10px 25px;
+            border-radius: 20px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .view-btn:hover {
+            background: #FFB347;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .cake-info {
+            padding: 20px;
+        }
+
+        .cake-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2C2C2C;
+            margin-bottom: 8px;
+        }
+
+        .cake-info .price {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        /* ============================================================
+           MODAL STYLES
+           ============================================================ */
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            max-width: 600px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(212, 72, 95, 0.15);
+            animation: slideUp 0.4s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            color: white;
+            border: none;
+            font-size: 28px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            z-index: 10;
+        }
+
+        .modal-close:hover {
+            background: linear-gradient(135deg, #E63F56 0%, #D4485F 100%);
+            transform: rotate(90deg);
+        }
+
+        .modal-image-container {
+            position: relative;
+            width: 100%;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-details {
+            padding: 30px;
+        }
+
+        .modal-details h2 {
+            font-size: 26px;
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .modal-description {
+            font-size: 15px;
+            color: #5A5A5A;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            padding-top: 20px;
+            border-top: 2px solid #F0E8E0;
+        }
+
+        .modal-price {
+            font-size: 22px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-contact-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-contact {
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-contact:hover {
+            background: linear-gradient(135deg, #E63F56 0%, #D4485F 100%);
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(212, 72, 95, 0.3);
+        }
+
+        .modal-contact {
+            font-weight: 700;
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 15px;
+        }
+
+        /* ============================================================
+           RESPONSIVE DESIGN
+           ============================================================ */
+
+        @media (max-width: 820px) {
+            .navigation {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 70px 20px 20px;
+                gap: 18px;
+                box-shadow: -8px 0 30px rgba(212, 72, 95, 0.15);
+                transition: right 0.32s ease;
+                z-index: 1001;
+                overflow-y: auto;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                z-index: 1002;
+            }
+
+            .menu-hero h1 {
+                font-size: 36px;
+            }
+        }
+
+        @media (min-width: 600px) {
+            .cake-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .cake-image {
+                height: 220px;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .cake-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cake-image {
+                height: 240px;
+            }
+
+            .menu-hero h1 {
+                font-size: 48px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .cake-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 25px;
+            }
+        }
+
+        /* ============================================================
+           SCROLLBAR STYLING
+           ============================================================ */
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #E63F56 0%, #D4485F 100%);
+        }
+
+        /* ============================================================
+           FOOTER
+           ============================================================ */
+
+        .footer {
+            background: linear-gradient(135deg, #2C2C2C 0%, #1A1A1A 100%);
+            color: white;
+            padding: 50px 5%;
+            margin-top: auto;
+            border-top: 3px solid #FFB347;
+        }
+
+
+
+        .footer-item h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #FFB347;
+        }
+
+        .footer-item i {
+            margin-right: 10px;
+            color: #FFB347;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #D4485F 0%, #E63F56 100%);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background: linear-gradient(135deg, #E63F56 0%, #D4485F 100%);
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(212, 72, 95, 0.4);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #555;
+            color: #999;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <i class="fas fa-birthday-cake logo-icon"></i>
+            <span class="shop-name">Happinezz Cake Shop</span>
+        </a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="navigation">
+            <button class="nav-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="menu.html" class="nav-link active">Menu</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contect.html" class="nav-link">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="menu-container">
+            <!-- Hero Section -->
+            <section class="menu-hero">
+                <h1>Our Delicious Cakes</h1>
+                <p>Choose from our exquisite collection of handcrafted cakes</p>
+            </section>
+
+            <!-- Category Filter Buttons -->
+            <section class="category-filter">
+                <button class="filter-btn active" data-category="all">All Cakes</button>
+                <button class="filter-btn" data-category="chocolate"><i class="fas fa-heart"></i> Chocolate</button>
+                <button class="filter-btn" data-category="fruit"><i class="fas fa-apple-alt"></i> Fruit</button>
+                <button class="filter-btn" data-category="specialty"><i class="fas fa-crown"></i> Specialty</button>
+                <button class="filter-btn" data-category="Redvelvet"><i class="fas fa-leaf"></i> Red velvet</button>
+                <button class="filter-btn" data-category="pastries"><i class="fas fa-candy-cane"></i> Pastries</button>
+                <button class="filter-btn" data-category="Donuts"><i class="fas fa-snowflake"></i> Donuts</button>
+            </section>
+
+            <!-- Chocolate Section -->
+            <section id="chocolate" class="menu-section" data-section="chocolate">
+                <div class="section-header">
+                    <h2><i class="fas fa-heart"></i> Chocolate Delights</h2>
+                    <p>Rich, decadent chocolate creations</p>
+                </div>
+                <div class="cake-grid" id="chocolate-grid"></div>
+            </section>
+
+            <!-- Fruit Section -->
+            <section id="fruit" class="menu-section" data-section="fruit">
+                <div class="section-header">
+                    <h2><i class="fas fa-apple-alt"></i> Fruity Wonders</h2>
+                    <p>Fresh and vibrant fruit-based cakes</p>
+                </div>
+                <div class="cake-grid" id="fruit-grid"></div>
+            </section>
+
+            <!-- Specialty Section -->
+            <section id="specialty" class="menu-section" data-section="specialty">
+                <div class="section-header">
+                    <h2><i class="fas fa-crown"></i> Specialty Creations</h2>
+                    <p>Unique and premium selections</p>
+                </div>
+                <div class="cake-grid" id="specialty-grid"></div>
+            </section>
+
+            <!-- Redvelvet Section -->
+            <section id="Redvelvet" class="menu-section" data-section="Redvelvet">
+                <div class="section-header">
+                    <h2><i class="fas fa-leaf"></i> Redvelvet Paradise</h2>
+                    <p>Delectable red velvet cakes</p>
+                </div>
+                <div class="cake-grid" id="Redvelvet-grid"></div>
+            </section>
+
+            <!-- Pastries Section -->
+            <section id="pastries" class="menu-section" data-section="pastries">
+                <div class="section-header">
+                    <h2><i class="fas fa-candy-cane"></i> Pastries</h2>
+                    <p>Fresh and delightful pastries</p>
+                </div>
+                <div class="cake-grid" id="pastries-grid"></div>
+            </section>
+
+            <!-- Seasonal Section -->
+            <section id="Donuts" class="menu-section" data-section="Donuts">
+                <div class="section-header">
+                    <h2><i class="fas fa-snowflake"></i> Donuts</h2>
+                    <p>Amazing donuts</p>
+                </div>
+                <div class="cake-grid" id="Donuts-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for Cake Details -->
+    <div id="cakeModal" class="modal-overlay">
+        <div class="modal-box">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-image-container">
+                <img id="modalImage" src="" alt="Cake" class="modal-image">
+            </div>
+            <div class="modal-details">
+                <h2 id="modalTitle"></h2>
+                <p id="modalDescription" class="modal-description"></p>
+                <div class="modal-footer">
+                    <span id="modalPrice" class="modal-price"></span>
+                    <div class="modal-contact-wrap">
+                        <button class="btn-contact" id="modalContactBtn">Contact</button>
+                        <span id="modalContactNumber" class="modal-contact" style="display:none"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-item">
+                <h3><i class="fas fa-phone"></i> Contact Us</h3>
+                <p>+91 9993262888</p>
+                <p>nicnitesh@gmail.com</p>
+            </div>
+            <div class="footer-item">
+                <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                <p>shop address-chabra plaza,navin market kawardha </p>
+
+            </div>
+            <div class="footer-item">
+                <h3><i class="fas fa-share-alt"></i> Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Happinezz Cake Shop. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // ============================================================
+        // MOBILE MENU TOGGLE
+        // ============================================================
+
+        const menuToggle = document.getElementById('menuToggle');
+        const navigation = document.querySelector('.navigation');
+        const navClose = document.querySelector('.nav-close');
+
+        function toggleMenu() {
+            navigation.style.right = navigation.style.right === '0px' ? '-100%' : '0px';
+            menuToggle.setAttribute('aria-expanded', navigation.style.right === '0px' ? 'true' : 'false');
+        }
+
+        function closeMenu() {
+            navigation.style.right = '-100%';
+            menuToggle.setAttribute('aria-expanded', 'false');
+        }
+
+        if (menuToggle && navigation) {
+            menuToggle.addEventListener('click', toggleMenu);
+
+            if (navClose) {
+                navClose.addEventListener('click', closeMenu);
+            }
+
+            document.querySelectorAll('.nav-link').forEach((link) => {
+                link.addEventListener('click', closeMenu);
+            });
+        }
+
+        // ============================================================
+        // CAKE DATA ORGANIZED BY CATEGORY
+        // ============================================================
+
+        const cakeCategories = {
+            chocolate: [
+                { id: 'chocolate-truffle', title: 'Chocolate Truffle', description: 'A rich, moist chocolate sponge, covered in a silk-smooth dark chocolate ganache. Perfect for classic lovers.', price: '₹500/500g', image: 'images/chocolate/cheesy.jpg' },
+                { id: 'choco scotch', title: 'Choco Scotch', description: 'Layers of intense dark chocolate sponge with silky fudge filling. A dream for chocolate aficionados.', price: '₹450/500g', image: 'images/chocolate/choco.jpg' },
+                { id: 'triple-chocolate truffle', title: 'Triple Chocolate truffle', description: 'Three layers of different chocolate textures - dark, milk, and white chocolate blended in perfect harmony.', price: '₹450/500g', image: 'images/chocolate/chocolate-truffle-cream-cake.jpg' },
+                { id: 'classic chocolate', title: 'Classic Chocolate', description: 'A rich, moist chocolate sponge, covered in a silk-smooth dark chocolate ganache. Perfect for classic lovers.', price: '₹500/500g', image: 'images/chocolate/classic-cake.jpg' },
+                { id: 'dark-fudge', title: 'Dark Chocolate Fudge', description: 'Layers of intense dark chocolate sponge with silky fudge filling. A dream for chocolate aficionados.', price: '₹950/500g', image: 'images/chocolate/dark-chocolate-fudge-cake.jpg' },
+                { id: 'kitkat', title: 'Kitkat Crunch', description: 'Chocolate cake loaded with crunchy Kitkat pieces and smooth chocolate frosting. A textural delight!', price: '₹350/500g', image: 'images/chocolate/kitkat.jpg' },
+
+                { id: 'lava cake', title: 'Lava Cake', description: 'A warm, gooey chocolate center that flows like lava. Perfect for melting chocolate experiences.', price: '₹250/200g', image: 'images/chocolate/lava-cake.jpg' },
+                { id: 'triple chocolate', title: 'Triple Chocolate', description: 'Three layers of different chocolate textures - dark, milk, and white chocolate blended in perfect harmony.', price: '₹550/500g', image: 'images/chocolate/Triple-Chocolate-Cake.jpg' },
+                { id: 'walnut-chocolate', title: 'Walnut Boom', description: 'Rich chocolate cake with crunchy walnuts and smooth chocolate ganache. Sophisticated blend of flavors.', price: '₹650/700g', image: 'images/chocolate/Walnut-chocolate-Cake.jpg' }
+            ],
+            fruit: [
+                { id: 'apple cake', title: 'Apple Cake', description: 'A moist apple cake with cinnamon and a hint of vanilla. Perfect for autumn.', price: '₹600/750g', image: 'images/fruitcake/apple.jpg' },
+                { id: 'Mix Fruit', title: 'Mixed Fruit ', description: 'Our signature mixed fruit cake with a blend of seasonal fruits and a rich cream filling.', price: '₹500/500g', image: 'images/fruitcake/fruit-1-cake.jpg' },
+                { id: 'blueberry-cheese', title: 'Blueberry Cheesecake', description: 'A baked cheesecake on a graham cracker crust, topped with a tart blueberry compote.', price: '₹800/1000g', image: 'images/fruitcake/Blueberry-Cake.jpg' },
+                { id: 'Grapes Mix', title: 'Grapes Mix cake', description: 'A delicious blend of grapes and other seasonal fruits in a rich cream filling.', price: '₹400/500g', image: 'images/fruitcake/grapes.jpg' },
+                { id: 'kiwi cake', title: 'Kiwi Cake', description: 'A vibrant green kiwi sponge with a creamy kiwi filling and fresh kiwi slices.', price: '₹500/500g', image: 'images/fruitcake/kiwi-cake.jpg' },
+                { id: 'lichi cake', title: 'Lichi Cake', description: 'A sweet and aromatic lichi cake with a rich cream filling.', price: '₹700/500g', image: 'images/fruitcake/lychee-cake.jpg' },
+                { id: 'peach cake', title: 'Peach Cake', description: 'A tropical peach sponge with fresh peach slices and a creamy peach filling.', price: '₹600/500g', image: 'images/fruitcake/peach-cake.jpg' },
+                { id: 'strawberry cake', title: 'Strawberry Cake', description: 'A light strawberry sponge with fresh strawberries and a whipped cream filling.', price: '₹650/500g', image: 'images/fruitcake/strawberry-cake.jpg' },
+            ],
+            specialty: [{ id: 'Snikars pastry', title: 'Snikars Pastry', description: 'A delightful pastry with a rich, creamy texture.', price: '₹140/200g', image: 'images/pastry/snikers-pastry.jpg' },
+
+            { id: 'red velvet cream ', title: 'red velvet cream', description: 'red diligtful  mousse', price: '₹950/500g', image: 'images/red volvet/red-velvet-cream-cake.jpg' },
+            { id: 'Black forest', title: 'Black Forest', description: 'Layers of moist chocolate sponge, fluffy whipped cream, juicy cherries, and chocolate shavings.', price: '₹140/200g', image: 'images/pastry/black-forestpestry.jpg' },
+
+            { id: 'red tuffle', title: 'Red Tuffle', description: 'red diligtful  mousse', price: '₹900/500g', image: 'images/red volvet/red-truffle.jpg' },
+            { id: 'strawberry cake', title: 'Strawberry Cake', description: 'A light strawberry sponge with fresh strawberries and a whipped cream filling.', price: '₹650/500g', image: 'images/fruitcake/strawberry-cake.jpg' },
+            { id: 'Oreo donut', title: 'Oreo Donut', description: '', price: '₹850/500g', image: 'images/donut/oreo-cookies.jpg' },
+            { id: 'blueberry-cheese', title: 'Blueberry Cheesecake', description: 'A baked cheesecake on a graham cracker crust, topped with a tart blueberry compote.', price: '₹800/1000g', image: 'images/fruitcake/Blueberry-Cake.jpg' },
+            { id: 'black-forest', title: 'Black Forest Classic', description: 'Layers of moist chocolate sponge, fluffy whipped cream, juicy cherries, and chocolate shavings.', price: '₹500/500g', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop' },
+            ],
+            Redvelvet: [
+                { id: 'charry red', title: 'charry red cake ', description: 'A vibrant red sponge with hints of cocoa, paired with tangy cream cheese frosting.', price: '₹450/500g', image: 'images/red volvet/cherry-red.jpg' },
+                { id: 'the crunch red', title: 'The Crunch Red', description: 'A rich red velvet cake with a crunchy texture and a hint of cocoa.', price: '₹500/500g', image: 'images/red volvet/crunch-red.jpg' },
+                { id: 'Mousse red', title: 'Mousse Red', description: 'red diligtful  mousse', price: '₹850/500g', image: 'images/red volvet/mousse-red.jpg' },
+                { id: 'Resbarry red cake', title: 'Resbarry red cake', description: 'red diligtful  mousse', price: '₹900/500g', image: 'images/red volvet/rasberry-red.jpg' },
+                { id: 'red roll CAKE', title: 'Red Roll Cake', description: 'REDROLL CREEME WAS HEVANLY ', price: '₹950/500g', image: 'images/red volvet/Red-roll-Cake.jpg' },
+                { id: 'red tuffle', title: 'Red Tuffle', description: 'red diligtful  mousse', price: '₹900/500g', image: 'images/red volvet/red-truffle.jpg' },
+                { id: 'red velvet', title: 'Red Velvet', description: 'Light sponge with fresh strawberries and plant-based whipped cream. Fresh and cruelty-free.', price: '₹900/500g', image: 'images/red volvet/Red-Velvet- layer.jpg' },
+                { id: 'red velvet cream ', title: 'red velvet cream', description: 'red diligtful  mousse', price: '₹950/500g', image: 'images/red volvet/red-velvet-cream-cake.jpg' },
+                { id: 'red velvet marble mountain', title: 'red velvet marble mountain', description: 'red diligtful  mousse', price: '₹900/500g', image: 'images/red volvet/Red-Velvet-Marble.jpg' }
+
+            ],
+
+            pastries: [
+                { id: 'Black forest', title: 'Black Forest', description: 'Layers of moist chocolate sponge, fluffy whipped cream, juicy cherries, and chocolate shavings.', price: '₹140/200g', image: 'images/pastry/black-forestpestry.jpg' },
+                { id: 'butter scotch', title: 'Butterscotch Delight', description: 'Personalized butterscotch pastry with a rich, sweet flavor.', price: '₹150/200g', image: 'images/pastry/butterscotch-pastry.jpg' },
+                { id: 'chocolate', title: 'Chocolate pastry', description: 'Rich chocolate pastry with a smooth, creamy texture.', price: '₹170/200g', image: 'images/pastry/chochlate-pestry.jpg' },
+                { id: 'coffee mousse', title: 'Coffee Mousse', description: 'A light and airy coffee-flavored mousse with a hint of espresso.', price: '₹140/200g', image: 'images/pastry/coffe- mousse.jpg' },
+                { id: 'ferreo rochar', title: 'ferreo rochar', description: 'ferro rochar is the best to slibrate your love day ', price: '₹500/200g', image: 'images/pastry/ferreo-rocher.jpg' },
+                { id: 'kitkat ', title: 'kitkat Pastry', description: 'A delightful kitkat pastry with a rich, creamy texture.', price: '₹200/200g', image: 'images/pastry/kitkat-pastry.jpg' },
+                { id: 'oreo pastry', title: 'Oreo Pastry', description: 'Classic Oreo pastry with a rich, creamy texture.', price: '₹160/200g', image: 'images/pastry/oreo-pastry.jpg' },
+                { id: 'Pista pastry', title: 'Pista Pastry', description: 'Delicious pistachio pastry with a rich, creamy texture.', price: '₹190/200g', image: 'images/pastry/pista-pastry.jpg' },
+                { id: 'Snikars pastry', title: 'Snikars Pastry', description: 'A delightful pastry with a rich, creamy texture.', price: '₹140/200g', image: 'images/pastry/snikers-pastry.jpg' },
+            ],
+            Donuts: [
+                { id: 'blueberry', title: 'Blueberry Donut', description: 'A delightful blueberry donut with a rich, creamy texture.', price: '₹120/200g', image: 'images/donut/bluberry- filled-donut.jpg' },
+                { id: 'rainbowchocolet', title: 'Rainbow Chocolate Donut', description: 'Rainbow chocolate donut', price: '₹120/200g', image: 'images/donut/buttermilk-donut.jpg' },
+                { id: 'franch donut', title: 'French Donut', description: 'Layers of crushed biscuits with creamy filling. A comforting, familiar flavor in a new form.', price: '₹100/200g', image: 'images/donut/cruller-donut.jpg' },
+                { id: 'chocolate-glaze', title: 'Chocolate Glaze Donut', description: 'Classic donut topped with rich chocolate glaze. A timeless favorite for all ages.', price: '₹130/200g', image: 'images/donut/double-donut.jpg' },
+                { id: 'nutella donut', title: 'Nutella Donut', description: 'A rich and creamy Nutella-filled donut with a sweet, indulgent flavor.', price: '₹110/200g', image: 'images/donut/nutella-donut.jpg' },
+                { id: 'rainbow dout', title: 'Rainbow Donut', description: 'A vibrant rainbow donut with colorful sprinkles.', price: '₹140/200g', image: 'images/donut/rainbow-donuts.jpg' },
+                { id: 'Oreo donut', title: 'Oreo Donut', description: '', price: '₹150/500g', image: 'images/donut/oreo-cookies.jpg' },
+                { id: 'twisty donut', title: 'Twisty Donut', description: 'Tropical pineapple cake with rum-soaked pineapple chunks and pineapple glaze. Paradise!', price: '₹850/500g', image: 'images/donut/twist-donut.jpg' },
+                { id: 'vanilla donut', title: 'Vanilla Donut', description: 'Layers of crushed biscuits with creamy filling. A comforting, familiar flavor in a new form.', price: '₹700/500g', image: 'images/donut/Vanilla-Donuts.jpg' },
+            ]
+        };
+
+        // ============================================================
+        // RENDER CAKE CARDS
+        // ============================================================
+
+        function renderCakes() {
+            Object.keys(cakeCategories).forEach(category => {
+                const grid = document.getElementById(`${category}-grid`);
+                const cakes = cakeCategories[category];
+
+                grid.innerHTML = cakes.map(cake => `
+                    <div class="cake-card" onclick="openModal('${cake.id}', '${category}')">
+                        <div class="cake-image">
+                            <img src="${cake.image}" alt="${cake.title}">
+                            <div class="card-overlay">
+                                <button class="view-btn">View Details</button>
+                            </div>
+                        </div>
+                        <div class="cake-info">
+                            <h3>${cake.title}</h3>
+                            <p class="price">${cake.price}</p>
+                        </div>
+                    </div>
+                `).join('');
+            });
+        }
+
+        // ============================================================
+        // MODAL FUNCTIONS
+        // ============================================================
+
+        let currentCakeData = null;
+
+        function openModal(cakeId, category) {
+            const cakes = cakeCategories[category];
+            currentCakeData = cakes.find(c => c.id === cakeId);
+
+            if (currentCakeData) {
+                document.getElementById('modalImage').src = currentCakeData.image;
+                document.getElementById('modalImage').alt = currentCakeData.title;
+                document.getElementById('modalTitle').textContent = currentCakeData.title;
+                // Prefer longDescription if available (ensureLongDescriptions adds it)
+                document.getElementById('modalDescription').textContent = currentCakeData.longDescription || currentCakeData.description || '';
+                document.getElementById('modalPrice').textContent = currentCakeData.price;
+                document.getElementById('cakeModal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('cakeModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+            const contactSpan = document.getElementById('modalContactNumber');
+            const contactBtn = document.getElementById('modalContactBtn');
+            if (contactSpan) contactSpan.style.display = 'none';
+            if (contactBtn) {
+                contactBtn.textContent = 'Contact';
+            }
+        }
+
+        function showContactNumber() {
+            const contactSpan = document.getElementById('modalContactNumber');
+            const btn = document.getElementById('modalContactBtn');
+            if (!contactSpan || !btn) return;
+
+            const phone = '+91 99887 76655';
+            contactSpan.textContent = phone;
+            contactSpan.style.display = 'inline-block';
+            btn.textContent = 'Call';
+        }
+
+        // Ensure every cake item has a concise, delightful description for the modal.
+        function ensureLongDescriptions() {
+            const shortExtra = " Handcrafted daily with premium ingredients. Custom sizes and decorations available.";
+
+            function generateShortDescription(cake) {
+                const title = (cake.title || cake.id || 'This item').trim();
+                const name = title.replace(/\s+/g, ' ');
+                const lower = name.toLowerCase();
+
+                if (lower.includes('chocolate') || lower.includes('choco') || lower.includes('truffle') || lower.includes('fudge') || lower.includes('kitkat')) {
+                    return `${name} — a rich chocolate treat with silky ganache.${shortExtra}`;
+                }
+
+                if (lower.includes('red') || lower.includes('velvet')) {
+                    return `${name} — velvety crumb with a cream-cheese finish.${shortExtra}`;
+                }
+
+                if (lower.includes('cheese') || lower.includes('cheesecake') || lower.includes('blueberry')) {
+                    return `${name} — creamy cheesecake character with bright fruit notes.${shortExtra}`;
+                }
+
+                if (lower.includes('donut') || lower.includes('doughnut')) {
+                    return `${name} — freshly made, soft and sweet.${shortExtra}`;
+                }
+
+                if (lower.includes('pista') || lower.includes('pistachio') || lower.includes('nut')) {
+                    return `${name} — delicate pistachio notes and creamy texture.${shortExtra}`;
+                }
+
+                if (lower.includes('strawberry') || lower.includes('fruit') || lower.includes('apple') || lower.includes('peach') || lower.includes('kiwi') || lower.includes('lychee') || lower.includes('grape')) {
+                    return `${name} — fresh fruit flavors and light cream.${shortExtra}`;
+                }
+
+                if (lower.includes('pastry') || lower.includes('snikar') || lower.includes('ferreo') || lower.includes('oreo') || lower.includes('kitkat')) {
+                    return `${name} — a delicate pastry with lovely contrasts of texture.${shortExtra}`;
+                }
+
+                return `${name} — crafted for balanced flavor and enjoyment.${shortExtra}`;
+            }
+
+            Object.keys(cakeCategories).forEach(category => {
+                cakeCategories[category].forEach(cake => {
+                    // preserve explicit `longDescription` values
+                    if (cake.longDescription) return;
+
+                    const base = (cake.description || '').trim();
+                    if (base.length >= 80) {
+                        cake.longDescription = base; // keep existing descriptive copy
+                    } else if (base.length > 0) {
+                        cake.longDescription = `${base} ${shortExtra}`;
+                    } else {
+                        cake.longDescription = generateShortDescription(cake);
+                    }
+                });
+            });
+        }
+
+        // ============================================================
+        // INITIALIZE
+        // ============================================================
+
+        document.addEventListener('DOMContentLoaded', function () {
+            // Ensure every item has a longer description for the modal
+            ensureLongDescriptions();
+            renderCakes();
+
+            document.getElementById('cakeModal').addEventListener('click', function (e) {
+                if (e.target === this) {
+                    closeModal();
+                }
+            });
+
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const category = this.dataset.category;
+
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+
+                    document.querySelectorAll('.menu-section').forEach(section => {
+                        if (category === 'all' || section.dataset.section === category) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            const contactBtn = document.getElementById('modalContactBtn');
+            if (contactBtn) contactBtn.addEventListener('click', showContactNumber);
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+
+</html>

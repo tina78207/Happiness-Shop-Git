@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Happinezz Cake Shop</title>
+    <link rel="stylesheet" href="styles/app.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <a href="index.html" class="logo-container">
+            <i class="fas fa-birthday-cake logo-icon"></i>
+            <span class="shop-name">Happinezz Cake Shop</span>
+        </a>
+
+        <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <nav class="navigation">
+            <button class="nav-close" aria-label="Close menu"><i class="fas fa-times"></i></button>
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="menu.html" class="nav-link">Menu</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="contect.html" class="nav-link">Contact</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Where Every Slice Spreads Happinezz</h1>
+            <p>We craft custom-made cakes and divine desserts using only the finest ingredients. Whether it's a grand
+                celebration or a small sweet craving, let us bake the joy into your special moments. Taste the
+                Happinezz, delivered fresh to you!</p>
+            <a href="menu.html" class="btn-primary" aria-label="Explore our menu">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Showcase Section -->
+        <section class="showcase-section">
+            <h2>Our Customer Favorites</h2>
+            <div class="cake-gallery">
+
+                <a class="cake-item" href="menu.html#pastries" aria-label="Black forest pastry"
+                    data-title="Black forest pastry">
+                    <img src="images/pastry/black-forestpestry.jpg" alt="Pastry cake">
+                </a>
+
+                <a class="cake-item" href="menu.html#Donuts" aria-label="View Oreo Donuts" data-title="Oreo Donuts">
+                    <img src="images/donut/oreo-cookies.jpg" alt="Assorted donuts">
+                </a>
+
+                <a class="cake-item" href="menu.html#Redvelvet" aria-label="View charry red cakes"
+                    data-title="charry red cake">
+                    <img src="images/red volvet/cherry-red.jpg" alt="Red velvet cake">
+                </a>
+
+                <a class="cake-item" href="menu.html#chocolate" aria-label="View classic chocolate cakes"
+                    data-title=" classic Cake">
+                    <img src="images/chocolate/classic-cake.jpg" alt="Chocolate cake">
+                </a>
+
+                <a class="cake-item" href="menu.html#fruit" aria-label="View Mixed Fruit cakes"
+                    data-title="Mixed Fruit Cake">
+                    <img src="images/fruitcake/fruit-1-cake.jpg" alt="Butterscotch cake">
+                </a>
+                <a class="cake-item" href="menu.html#chocolate" aria-label="View Triple Chocolate cakes"
+                    data-title="Triple Chocolate Cake">
+                    <img src="images/chocolate/Triple-Chocolate-Cake.jpg" alt="Butterscotch cake">
+                </a>
+                <a class="cake-item" href="menu.html#Redvelvet" aria-label="View red velvet cream cakes"
+                    data-title="red velvet cream Cake">
+                    <img src="images/red volvet/red-velvet-cream-cake.jpg" alt="Butterscotch cake">
+                </a>
+                <a class="cake-item" href="menu.html#pastries" aria-label="View Pista pastry cakes"
+                    data-title="Pista pastry Cake">
+                    <img src="images/pastry/pista-pastry.jpg" alt="Butterscotch cake">
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-item">
+                <h3><i class="fas fa-phone"></i> Contact Us</h3>
+                <p>+91 9993262888</p>
+                <p>nicnitesh@gmail.com</p>
+            </div>
+            <div class="footer-item">
+                <h3><i class="fas fa-map-marker-alt"></i> Location</h3>
+                <p>shop address-chabra plaza,navin market kawardha </p>
+
+            </div>
+            <div class="footer-item">
+                <h3><i class="fas fa-share-alt"></i> Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2025 Happinezz Cake Shop. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- Navigation Toggle Script -->
+    <script>
+        (function () {
+            const toggle = document.querySelector('.menu-toggle');
+            const header = document.querySelector('header');
+            const nav = document.querySelector('.navigation');
+            const navClose = nav ? nav.querySelector('.nav-close') : null;
+
+            function closeNav() {
+                if (!header || !toggle) return;
+                header.classList.remove('nav-open');
+                toggle.setAttribute('aria-expanded', 'false');
+                const icon = toggle.querySelector('i');
+                if (icon) {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                document.body.style.overflow = '';
+            }
+
+            if (!toggle || !header || !nav) return;
+
+            toggle.addEventListener('click', function () {
+                const expanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', String(!expanded));
+                header.classList.toggle('nav-open');
+
+                const icon = this.querySelector('i');
+                if (header.classList.contains('nav-open')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                    document.body.style.overflow = '';
+                }
+            });
+
+            if (navClose) navClose.addEventListener('click', closeNav);
+
+            nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeNav));
+        })();
+    </script>
+</body>
+
+</html>
